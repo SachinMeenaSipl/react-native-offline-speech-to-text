@@ -2,15 +2,40 @@
 
 How to publish this library, its website and its demo apps. For code changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+- [0. Live website on Vercel (web app, privacy pages, docs)](#0-live-website-on-vercel)
 - [1. Website on GitHub Pages](#1-website-on-github-pages)
 - [2. Publish to npm](#2-publish-to-npm)
 - [3. GitHub release with the demo APKs](#3-github-release-with-the-demo-apks)
 - [4. Release checklist](#4-release-checklist)
 - [5. Update the speech models](#5-update-the-speech-models)
 
+## 0. Live website on Vercel
+
+**https://callmemo-ai-web.vercel.app** is the [`web/`](web) folder: speech to text in the browser (live and uploaded files, with the same TinyASR models), plus these pages:
+
+| URL | What |
+| --- | --- |
+| `/` | The web app |
+| `/privacy.html` | The web app's privacy policy |
+| `/callmemo-ai/privacy.html` | **CallMemo AI app privacy policy**: the URL for Play Console |
+| `/library/` | Library docs (a copy of `docs/`) |
+
+It's plain static files, with no build step. `web/vercel.json` sets the cross-origin isolation headers that multi-threaded WebAssembly needs. The speech models are fetched by the visitor's browser from the pinned TinyASR commit on GitHub, so the site hosts only about 4 MB.
+
+**Update it:**
+
+```sh
+python scripts/build-docs.py    # if the docs or languages changed
+python scripts/build-web.py     # copies docs/ and the language list into web/
+cd web
+npx vercel deploy --prod        # Vercel project "callmemo-ai-web"; sign in once with: npx vercel login
+```
+
+Test locally first: `web/` must be served with the headers from `vercel.json` (`npx vercel dev` in `web/` does that).
+
 ## 1. Website on GitHub Pages
 
-The website is plain HTML in [`docs/`](docs) and needs no build step on GitHub.
+An alternative host for the docs alone. The website is plain HTML in [`docs/`](docs) and needs no build step on GitHub.
 
 | Page | Made from |
 | --- | --- |
@@ -22,10 +47,10 @@ The website is plain HTML in [`docs/`](docs) and needs no build step on GitHub.
 
 1. On GitHub, open the repository › **Settings** › **Pages**.
 2. **Source:** *Deploy from a branch*. **Branch:** `main`, folder **`/docs`**. Save.
-3. After a minute or two the site is at https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/
+3. After a minute or two the site is at https://callmemo-ai-web.vercel.app/library/
 4. Check these open:
-   - https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/guide.html
-   - https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/callmemo-ai/privacy.html (the URL for CallMemo AI's Play Console listing)
+   - https://callmemo-ai-web.vercel.app/library/guide.html
+   - https://callmemo-ai-web.vercel.app/callmemo-ai/privacy.html (the URL for CallMemo AI's Play Console listing)
 5. Optional: on the repository's main page › ⚙ next to **About**, tick "Use your GitHub Pages website" so it shows beside the code.
 
 GitHub runs the Pages deploy as an Actions workflow ("pages build and deployment"). If the **Actions** tab shows "account is locked due to a billing issue", fix the billing in your GitHub account settings first. Public repositories don't cost anything, but a locked account can't run any job.

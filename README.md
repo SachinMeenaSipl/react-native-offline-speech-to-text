@@ -6,7 +6,7 @@
 ![Languages: 75](https://img.shields.io/badge/languages-75-FFDF4F.svg)
 ![Offline](https://img.shields.io/badge/works-offline-2A1537.svg)
 
-**[Documentation](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/)** · **[Guide](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/guide.html)** · **[API](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/api.html)** · **[Languages](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/languages.html)** · **[Demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest)**
+**[Documentation](https://callmemo-ai-web.vercel.app/library/)** · **[Guide](https://callmemo-ai-web.vercel.app/library/guide.html)** · **[API](https://callmemo-ai-web.vercel.app/library/api.html)** · **[Languages](https://callmemo-ai-web.vercel.app/library/languages.html)** · **[Demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest)**
 
 Speech to text for React Native that runs **fully on the phone**. It transcribes audio files or live microphone speech into lines of text with timestamps.
 
@@ -193,7 +193,7 @@ Measured on a 2-core cloud computer: **34 to 56 times faster than real time**, s
 
 ## Privacy
 
-The library has no network code, adds no permissions except what you declare, and keeps no audio. It stores only the unpacked model in the app's private no-backup folder. For Google Play's Data safety form, processing on the device alone isn't "collection". [Privacy note](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/privacy.html)
+The library has no network code, adds no permissions except what you declare, and keeps no audio. It stores only the unpacked model in the app's private no-backup folder. For Google Play's Data safety form, processing on the device alone isn't "collection". [Privacy note](https://callmemo-ai-web.vercel.app/library/privacy.html)
 
 ## Example app
 
@@ -208,7 +208,7 @@ yarn example android
 
 Both apps are on the [Releases page](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest) as APKs you can install on an Android phone.
 
-- **[CallMemo AI](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/callmemo-ai/)**: an Android app that writes what's said in your recordings, fully offline, with the same engine. [Privacy policy](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/callmemo-ai/privacy.html)
+- **[CallMemo AI](https://callmemo-ai-web.vercel.app/callmemo-ai/)**: an Android app that writes what's said in your recordings, fully offline, with the same engine. [Privacy policy](https://callmemo-ai-web.vercel.app/callmemo-ai/privacy.html)
 
 ## Languages
 

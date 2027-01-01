@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: 📖 Documentation
-    url: https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/guide.html
+    url: https://callmemo-ai-web.vercel.app/library/guide.html
     about: The guide, API and language list.
   - name: 🔒 Report a security problem
     url: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/security/advisories/new

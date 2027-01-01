@@ -63,7 +63,7 @@
   "bugs": {
     "url": "https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues"
   },
-  "homepage": "https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/",
+  "homepage": "https://callmemo-ai-web.vercel.app/library/",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
