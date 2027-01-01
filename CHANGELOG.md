@@ -16,7 +16,8 @@ First release.
 - `speechToTextLanguages` Gradle property: the build downloads the chosen language packs once, checks their SHA-1 and bundles them. `speechToTextModelsDir` for offline builds.
 - Language detection (tinylid): `detectLanguage()` and `language: 'auto'`.
 - `getLanguages()`, `getLanguageName()`, `LANGUAGES`, `prepare()`, `cancel()`, `release()`.
-- Example app, documentation website, privacy note.
+- Example app, privacy note.
+- Documentation website with a guide, recipes, API reference and language list, for phones and desktop: https://callmemo-ai-web.vercel.app/library/
 
 [Unreleased]: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/tag/v0.1.0

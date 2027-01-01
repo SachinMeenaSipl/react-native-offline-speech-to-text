@@ -4,14 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · react-native-offline-speech-to-text</title>
 <meta name="description" content="Privacy note for the library: it collects nothing and has no network code.">
-<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2A1537">
+<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="docs.css">
 </head>
-<body><main>
-<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
-<nav class="top"><a href="index.html">Home</a> <a href="guide.html">Guide</a> <a href="api.html">API</a> <a href="languages.html">Languages</a> <a href="privacy.html" class="on">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="./"><span class="logo">STT</span><span>offline-speech-to-text</span></a>
+    <div class="ext"><a href="https://callmemo-ai-web.vercel.app/">Live demo</a><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a><a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></div>
+  </div>
+  <nav class="tabs" aria-label="Docs"><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="recipes.html">Recipes</a><a href="api.html">API</a><a href="languages.html">Languages</a><a href="privacy.html" class="on" aria-current="page">Privacy</a></nav>
+</header>
+<div class="shell has-toc">
+<aside class="toc"><details><summary>On this page</summary><ul><li><a href="#what-the-library-does">What the library does</a></li><li><a href="#for-your-play-store-data-safety-form">For your Play Store Data safety form</a></li><li><a href="#contact">Contact</a></li></ul></details></aside>
+<main id="content" class="content">
 <h1>Privacy note for the library</h1>
 <p class="soft">Effective 1 January 2027</p>
 <div class="card"><p class="lead" style="margin:0"><b>In short:</b> the library collects nothing and sends nothing. It has no network code.</p></div>
+<h2 id="what-the-library-does"><a class="anchor" href="#what-the-library-does">What the library does</a></h2>
 <ul>
 <li>Speech is turned into text on the device, with a model that is part of the app.</li>
 <li>The library does not ask for the internet permission and never opens a network connection.</li>
@@ -20,10 +31,29 @@
 <li>No analytics, tracking, accounts or third-party services.</li>
 </ul>
 <p>Each app that uses this library has its own privacy policy for what the app does with audio and text. For example: <a href="callmemo-ai/privacy.html">CallMemo AI privacy policy</a>.</p>
-<h2>For your Play Store Data safety form</h2>
-<p>Because processing happens only on the device and nothing is sent off it, Google does not count it as "collected". Declare only what your own app does.</p>
-<h2>Contact</h2>
+<h2 id="for-your-play-store-data-safety-form"><a class="anchor" href="#for-your-play-store-data-safety-form">For your Play Store Data safety form</a></h2>
+<p>Processing that happens only on the device, with nothing sent off it, isn't "collection" for Google Play. Declare only what your own app does.</p>
+<h2 id="contact"><a class="anchor" href="#contact">Contact</a></h2>
 <p><a href="mailto:sachin.meena.personal@gmail.com">sachin.meena.personal@gmail.com</a></p>
-<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
-</main></body>
+<footer class="foot">© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues">Report an issue</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = function () {
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  };
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+var wide = window.matchMedia('(min-width: 1000px)');
+document.querySelectorAll('.toc details').forEach(function (d) { d.open = wide.matches; });
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+});
+</script>
+</body>
 </html>

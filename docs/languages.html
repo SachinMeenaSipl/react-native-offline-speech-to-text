@@ -4,16 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Languages · react-native-offline-speech-to-text</title>
 <meta name="description" content="Every language and code the offline speech-to-text library supports, with pack sizes.">
-<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2A1537">
+<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="docs.css">
 </head>
-<body><main>
-<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
-<nav class="top"><a href="index.html">Home</a> <a href="guide.html">Guide</a> <a href="api.html">API</a> <a href="languages.html" class="on">Languages</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="./"><span class="logo">STT</span><span>offline-speech-to-text</span></a>
+    <div class="ext"><a href="https://callmemo-ai-web.vercel.app/">Live demo</a><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a><a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></div>
+  </div>
+  <nav class="tabs" aria-label="Docs"><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="recipes.html">Recipes</a><a href="api.html">API</a><a href="languages.html" class="on" aria-current="page">Languages</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<div class="shell">
+
+<main id="content" class="content">
 <h1>Languages</h1>
 <p class="lead">38 packs, 94 codes, 75 languages.</p>
 <p>Put the codes you want in <code>speechToTextLanguages</code>. Asking for one language of a pack bundles the whole pack, with all its languages. A plain code picks the first variant (<code>zh</code> = <code>zh-Hans</code>, <code>uz</code> = <code>uz-Latn</code>). Kurdish needs the exact code.</p>
 <p class="note"><b>Hindi and Marathi:</b> <code>hi</code> / <code>mr</code> write English words in English letters (good for Hinglish); <code>hi-Deva</code> / <code>mr-Deva</code> write everything in Devanagari.</p>
-<table>
+<div class="tw"><table class="stack">
 <tr><th>Languages (code)</th><th>Pack</th><th>Adds</th></tr>
 <tr><td>Amharic <code>am</code></td><td><code>am.tzf</code></td><td>35 MB</td></tr>
 <tr><td>Arabic (Modern Standard) <code>ar</code><br>Arabic (Egyptian) <code>ar-EG</code><br>Arabic (Levantine) <code>ar-Levantine</code><br>Arabic (Gulf) <code>ar-Gulf</code><br>Arabic (Iraqi) <code>ar-IQ</code><br>Arabic (Moroccan) <code>ar-MA</code><br>Arabic (Algerian) <code>ar-DZ</code><br>Arabic (Tunisian) <code>ar-TN</code><br>Arabic (Libyan) <code>ar-LY</code><br>Arabic (Sudanese) <code>ar-SD</code><br>Arabic (Yemeni) <code>ar-YE</code><br>Arabic (Mauritanian) <code>ar-MR</code></td><td><code>ar.tzf</code></td><td>30 MB</td></tr>
@@ -53,8 +63,27 @@
 <tr><td>English <code>en</code><br>Khmer <code>km</code></td><td><code>en-km.tzf</code></td><td>29 MB</td></tr>
 <tr><td>English <code>en</code><br>Russian <code>ru</code><br>Ukrainian <code>uk</code></td><td><code>en-ru-uk.tzf</code></td><td>32 MB</td></tr>
 <tr><td>English <code>en</code><br>Uzbek (Latin) <code>uz-Latn</code><br>Uzbek (Latin, with Russian words) <code>uz-Latin-Russian</code><br>Uzbek (Cyrillic) <code>uz-Cyrl</code></td><td><code>uz.tzf</code></td><td>33 MB</td></tr>
-</table>
+</table></div>
 <p>English is also in the Persian, Khmer, Russian and Uzbek packs. <code>en,ru</code> gives you the one English + Russian + Ukrainian pack. Accuracy for each language: <a href="https://dkaraush.github.io/tinyasr/benchmark.html">TinyASR benchmark</a>. Models: TinyASR commit <code>c2e03f2</code>.</p>
-<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
-</main></body>
+<footer class="foot">© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues">Report an issue</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = function () {
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  };
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+var wide = window.matchMedia('(min-width: 1000px)');
+document.querySelectorAll('.toc details').forEach(function (d) { d.open = wide.matches; });
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+});
+</script>
+</body>
 </html>

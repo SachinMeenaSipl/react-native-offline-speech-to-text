@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes · react-native-offline-speech-to-text</title>
+<meta name="description" content="Copy-paste code for common tasks: pick and transcribe a file, live captions hook, language picker, subtitles, errors.">
+<meta name="theme-color" content="#2A1537">
+<link rel="icon" href="../callmemo-ai/icon.png"><link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="./"><span class="logo">STT</span><span>offline-speech-to-text</span></a>
+    <div class="ext"><a href="https://callmemo-ai-web.vercel.app/">Live demo</a><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a><a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></div>
+  </div>
+  <nav class="tabs" aria-label="Docs"><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="recipes.html" class="on" aria-current="page">Recipes</a><a href="api.html">API</a><a href="languages.html">Languages</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<div class="shell has-toc">
+<aside class="toc"><details><summary>On this page</summary><ul><li><a href="#pick-a-file-and-transcribe-it">Pick a file and transcribe it</a></li><li><a href="#live-captions-hook">Live captions hook</a></li><li><a href="#language-picker">Language picker</a></li><li><a href="#hide-the-feature-where-it-can-t-run">Hide the feature where it can&#x27;t run</a></li><li><a href="#save-subtitles-srt">Save subtitles (.srt)</a></li><li><a href="#tap-a-line-to-hear-it">Tap a line to hear it</a></li><li><a href="#handle-errors">Handle errors</a></li><li><a href="#expo">Expo</a></li></ul></details></aside>
+<main id="content" class="content">
+<h1>Recipes</h1>
+<p class="lead">Working code for the common jobs. Each one is a complete piece you can paste into your app.</p>
+
+<h2 id="pick-a-file-and-transcribe-it"><a class="anchor" href="#pick-a-file-and-transcribe-it">Pick a file and transcribe it</a></h2>
+<p>With any document picker that gives a <code>content://</code> or <code>file://</code> URI, for example <code>@react-native-documents/picker</code>:</p>
+<pre><code>import { pick, types } from &#x27;@react-native-documents/picker&#x27;;
+import SpeechToText, { type Line } from &#x27;react-native-offline-speech-to-text&#x27;;
+
+export async function pickAndTranscribe(onLine: (line: Line) =&gt; void) {
+  const [file] = await pick({ type: [types.audio, types.video] });
+  return SpeechToText.transcribeFile(file.uri, {
+    language: &#x27;auto&#x27;, // or a code from your build
+    onLine,           // lines arrive while it works
+  });
+}</code></pre>
+
+<h2 id="live-captions-hook"><a class="anchor" href="#live-captions-hook">Live captions hook</a></h2>
+<pre><code>import { useCallback, useEffect, useState } from &#x27;react&#x27;;
+import { PermissionsAndroid } from &#x27;react-native&#x27;;
+import SpeechToText, { type Line } from &#x27;react-native-offline-speech-to-text&#x27;;
+
+export function useLiveTranscript(language: string) {
+  const [lines, setLines] = useState&lt;Line[]&gt;([]);
+  const [listening, setListening] = useState(false);
+  const [level, setLevel] = useState(0);
+
+  const start = useCallback(async () =&gt; {
+    const ok = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO);
+    if (ok !== PermissionsAndroid.RESULTS.GRANTED) throw new Error(&#x27;Microphone permission denied&#x27;);
+    setLines([]);
+    await SpeechToText.startListening({
+      language,
+      onLine: (line) =&gt; setLines((all) =&gt; [...all, line]),
+      onLevel: setLevel,
+      onEnd: () =&gt; setListening(false), // the mic was taken away, or cancel()
+    });
+    setListening(true);
+  }, [language]);
+
+  const stop = useCallback(async () =&gt; {
+    const result = await SpeechToText.stopListening();
+    setListening(false);
+    setLines(result.lines);
+    return result;
+  }, []);
+
+  useEffect(() =&gt; () =&gt; SpeechToText.cancel(), []); // leaving the screen stops the mic
+
+  return { lines, listening, level, start, stop };
+}</code></pre>
+<p>In a screen:</p>
+<pre><code>const { lines, listening, start, stop } = useLiveTranscript(&#x27;hi&#x27;);
+
+&lt;Button title={listening ? &#x27;Stop&#x27; : &#x27;Start&#x27;} onPress={listening ? stop : start} /&gt;
+{lines.map((l, i) =&gt; &lt;Text key={i}&gt;{l.text}&lt;/Text&gt;)}</code></pre>
+<p class="note">Add <code>&lt;uses-permission android:name="android.permission.RECORD_AUDIO" /&gt;</code> to <code>AndroidManifest.xml</code> first.</p>
+
+<h2 id="language-picker"><a class="anchor" href="#language-picker">Language picker</a></h2>
+<pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
+
+// only the languages bundled in this build, with readable names
+const options = [
+  { code: &#x27;auto&#x27;, label: &#x27;Detect automatically&#x27; },
+  ...SpeechToText.getLanguages().map((code) =&gt; ({
+    code,
+    label: SpeechToText.getLanguageName(code), // &#x27;ta&#x27; -&gt; &#x27;Tamil&#x27;
+  })),
+];</code></pre>
+
+<h2 id="hide-the-feature-where-it-can-t-run"><a class="anchor" href="#hide-the-feature-where-it-can-t-run">Hide the feature where it can't run</a></h2>
+<pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
+
+export const canTranscribe = SpeechToText.isSupported(); // false on iOS, 32-bit phones, Android &lt; 8
+
+// load the model early, so the first job starts at once
+if (canTranscribe) SpeechToText.prepare(&#x27;en&#x27;).catch(() =&gt; {});</code></pre>
+
+<h2 id="save-subtitles-srt"><a class="anchor" href="#save-subtitles-srt">Save subtitles (.srt)</a></h2>
+<pre><code>import type { Line } from &#x27;react-native-offline-speech-to-text&#x27;;
+
+const time = (s: number) =&gt; new Date(s * 1000).toISOString().slice(11, 23).replace(&#x27;.&#x27;, &#x27;,&#x27;);
+
+export const toSrt = (lines: Line[]) =&gt;
+  lines.map((l, i) =&gt; `${i + 1}\n${time(l.start)} --&gt; ${time(l.end)}\n${l.text}\n`).join(&#x27;\n&#x27;);</code></pre>
+<p>Write the string with your file library (for example <code>react-native-fs</code>), or share it.</p>
+
+<h2 id="tap-a-line-to-hear-it"><a class="anchor" href="#tap-a-line-to-hear-it">Tap a line to hear it</a></h2>
+<p>Every line has <code>start</code> in seconds. Seek your audio player there:</p>
+<pre><code>&lt;Pressable onPress={() =&gt; player.seekTo(line.start)}&gt;
+  &lt;Text&gt;{line.text}&lt;/Text&gt;
+&lt;/Pressable&gt;</code></pre>
+
+<h2 id="handle-errors"><a class="anchor" href="#handle-errors">Handle errors</a></h2>
+<pre><code>try {
+  const result = await SpeechToText.transcribeFile(uri, { language: &#x27;ta&#x27; });
+} catch (e: any) {
+  switch (e.code) {
+    case &#x27;E_LANGUAGE&#x27;: return show(&#x27;Tamil is not in this app. Add it to speechToTextLanguages.&#x27;);
+    case &#x27;E_AUDIO&#x27;: return show(&quot;That file can&#x27;t be read as audio.&quot;);
+    case &#x27;E_BUSY&#x27;: return show(&#x27;Another transcription is running.&#x27;);
+    case &#x27;E_CANCELLED&#x27;: return;
+    default: return show(e.message);
+  }
+}</code></pre>
+<p>All codes: <a href="api.html#errors">API › Errors</a>.</p>
+
+<h2 id="expo"><a class="anchor" href="#expo">Expo</a></h2>
+<p>Use a development build (Expo Go can't load native code):</p>
+<pre><code>npx expo install react-native-offline-speech-to-text
+npx expo prebuild
+echo &quot;speechToTextLanguages=en,hi&quot; &gt;&gt; android/gradle.properties
+npx expo run:android</code></pre>
+<p class="soft">A clean prebuild rewrites <code>android/</code>, so add the languages line again after one.</p>
+<footer class="foot">© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues">Report an issue</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = function () {
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  };
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+var wide = window.matchMedia('(min-width: 1000px)');
+document.querySelectorAll('.toc details').forEach(function (d) { d.open = wide.matches; });
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+});
+</script>
+</body>
+</html>

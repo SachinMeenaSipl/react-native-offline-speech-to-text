@@ -4,26 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide · react-native-offline-speech-to-text</title>
 <meta name="description" content="How to install, choose languages, transcribe files and the microphone, detect the language and ship to Google Play.">
-<link rel="icon" href="../callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2A1537">
+<link rel="icon" href="../callmemo-ai/icon.png"><link rel="stylesheet" href="docs.css">
 </head>
-<body><main>
-<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
-<nav class="top"><a href="index.html">Home</a> <a href="guide.html" class="on">Guide</a> <a href="api.html">API</a> <a href="languages.html">Languages</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="./"><span class="logo">STT</span><span>offline-speech-to-text</span></a>
+    <div class="ext"><a href="https://callmemo-ai-web.vercel.app/">Live demo</a><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a><a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></div>
+  </div>
+  <nav class="tabs" aria-label="Docs"><a href="index.html">Home</a><a href="guide.html" class="on" aria-current="page">Guide</a><a href="recipes.html">Recipes</a><a href="api.html">API</a><a href="languages.html">Languages</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<div class="shell has-toc">
+<aside class="toc"><details><summary>On this page</summary><ul><li><a href="#requirements">1. Requirements</a></li><li><a href="#install">2. Install</a></li><li><a href="#languages">3. Choose languages</a></li><li><a href="#file">4. Transcribe a file</a></li><li><a href="#mic">5. Microphone</a></li><li><a href="#auto">6. Detect the language</a></li><li><a href="#ui">7. Showing results</a></li><li><a href="#faster">8. Start faster, use less memory</a></li><li><a href="#play">9. Google Play</a></li><li><a href="#trouble">10. Troubleshooting</a></li></ul></details></aside>
+<main id="content" class="content">
 <h1>Guide</h1>
-<ol class="toc">
-<li><a href="#requirements">Requirements</a></li>
-<li><a href="#install">Install</a></li>
-<li><a href="#languages">Choose languages</a></li>
-<li><a href="#file">Transcribe a file</a></li>
-<li><a href="#mic">Microphone</a></li>
-<li><a href="#auto">Detect the language</a></li>
-<li><a href="#ui">Showing results</a></li>
-<li><a href="#faster">Start faster, use less memory</a></li>
-<li><a href="#play">Google Play</a></li>
-<li><a href="#trouble">Troubleshooting</a></li>
-</ol>
+<p class="lead">From install to Google Play. Short on time? Start with the <a href="index.html#quick-start">quick start</a> or copy a <a href="recipes.html">recipe</a>.</p>
 
-<h2 id="requirements">1. Requirements</h2>
+<h2 id="requirements"><a class="anchor" href="#requirements">1. Requirements</a></h2>
 <ul>
 <li>React Native 0.76 or newer, New Architecture on (the default).</li>
 <li>Android 8.0+ (API 26) on a 64-bit ARM phone. On other devices <code>isSupported()</code> is <code>false</code>, so hide the feature there.</li>
@@ -31,26 +30,26 @@
 <li>iOS isn't supported yet: the module is absent there and <code>isSupported()</code> returns <code>false</code>.</li>
 </ul>
 
-<h2 id="install">2. Install</h2>
+<h2 id="install"><a class="anchor" href="#install">2. Install</a></h2>
 <pre><code>npm install react-native-offline-speech-to-text
 # or
 yarn add react-native-offline-speech-to-text</code></pre>
 <p>Autolinking adds the native module. Rebuild the app: <code>npx react-native run-android</code>.</p>
 <p>Expo: it needs a development build (<code>npx expo prebuild</code>, then <code>npx expo run:android</code>); Expo Go can't load custom native code. Set <code>speechToTextLanguages</code> in the generated <code>android/gradle.properties</code> (a config plugin isn't included yet, so set it again after a clean prebuild).</p>
 
-<h2 id="languages">3. Choose languages</h2>
+<h2 id="languages"><a class="anchor" href="#languages">3. Choose languages</a></h2>
 <p>In <code>android/gradle.properties</code> of your app:</p>
 <pre><code># one or more codes, comma separated (default: en)
 speechToTextLanguages=en,hi,ta</code></pre>
 <p>Every language lives in a <em>pack</em> of 30 to 39 MB, and one pack often holds several languages: <code>hi</code> also brings Marathi and Urdu, and <code>en</code> brings Spanish, Italian and Portuguese. See <a href="languages.html">all languages and packs</a>.</p>
 <p>On the first build, Gradle downloads each pack from the pinned TinyASR commit, checks its SHA-1, and keeps it in <code>~/.gradle/caches/offline-speech-to-text</code>. Later builds use the cache.</p>
-<table>
+<div class="tw"><table class="stack">
 <tr><td><code>speechToTextLanguages=all</code></td><td>Every pack (about 1.3 GB). For testing only</td></tr>
 <tr><td><code>speechToTextModelsDir=/path</code></td><td>Use local <code>*.tzf.gz</code> files instead of downloading: offline builds, CI with a cache</td></tr>
-</table>
+</table></div>
 <p>At run time, <code>getLanguages()</code> lists the codes in your build.</p>
 
-<h2 id="file">4. Transcribe a file</h2>
+<h2 id="file"><a class="anchor" href="#file">4. Transcribe a file</a></h2>
 <pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
 
 const result = await SpeechToText.transcribeFile(uri, {
@@ -64,7 +63,7 @@ result.text;    // all lines joined with new lines</code></pre>
 <p><code>uri</code> can be <code>file://</code>, <code>content://</code> (from a document picker), <code>android.resource://</code> or a plain path. Any format Android can play works: m4a, mp3, wav, ogg, opus, flac, aac, amr, 3gp, and the sound of video files.</p>
 <p>Only one job runs at a time. Starting another rejects with <code>E_BUSY</code>; call <code>cancel()</code> first if you need to.</p>
 
-<h2 id="mic">5. Microphone</h2>
+<h2 id="mic"><a class="anchor" href="#mic">5. Microphone</a></h2>
 <p>Add the permission to <code>android/app/src/main/AndroidManifest.xml</code>. The library doesn't add it, so apps that only use files never ask for the microphone.</p>
 <pre><code>&lt;uses-permission android:name=&quot;android.permission.RECORD_AUDIO&quot; /&gt;</code></pre>
 <pre><code>import { PermissionsAndroid } from &#x27;react-native&#x27;;
@@ -83,7 +82,7 @@ if (ok === PermissionsAndroid.RESULTS.GRANTED) {
 const result = await SpeechToText.stopListening();</code></pre>
 <p class="note">The microphone needs a language: <code>'auto'</code> works for files only.</p>
 
-<h2 id="auto">6. Detect the language</h2>
+<h2 id="auto"><a class="anchor" href="#auto">6. Detect the language</a></h2>
 <pre><code>const { language, confidence } = await SpeechToText.detectLanguage(uri);
 // { language: &#x27;ta&#x27;, confidence: 0.91 }: one of the languages in your build
 
@@ -91,36 +90,55 @@ await SpeechToText.detectLanguage(uri, [&#x27;hi&#x27;, &#x27;en&#x27;]);      /
 await SpeechToText.transcribeFile(uri, { language: &#x27;auto&#x27; }); // detect, then transcribe</code></pre>
 <p>Detection listens to the first minute. With no speech, <code>language</code> is <code>null</code>, and <code>'auto'</code> rejects with <code>E_NO_SPEECH</code>.</p>
 
-<h2 id="ui">7. Showing results</h2>
+<h2 id="ui"><a class="anchor" href="#ui">7. Showing results</a></h2>
 <p>Each line has <code>start</code> and <code>end</code> in seconds, so you can seek a player to <code>line.start</code> when the user taps it. <code>getLanguageName('ta')</code> gives "Tamil" for pickers.</p>
 <pre><code>const choices = SpeechToText.getLanguages().map((code) =&gt; ({
   code,
   label: SpeechToText.getLanguageName(code),
 }));</code></pre>
 
-<h2 id="faster">8. Start faster, use less memory</h2>
+<h2 id="faster"><a class="anchor" href="#faster">8. Start faster, use less memory</a></h2>
 <ul>
 <li>The first use unpacks a pack (a few seconds, once per install) and loads it (about a second). Call <code>prepare('hi')</code> early, for example when the screen opens.</li>
 <li>One loaded pack uses about 80 to 145 MB of memory. Call <code>release()</code> when the feature closes.</li>
 <li>Switching to a language in another pack unloads the old one first, so only one is in memory.</li>
 </ul>
 
-<h2 id="play">9. Google Play</h2>
+<h2 id="play"><a class="anchor" href="#play">9. Google Play</a></h2>
 <ul>
 <li>Upload an AAB: each phone gets only the 64-bit ARM files.</li>
 <li>Data safety: processing only on the device isn't "collection". Declare only what your own app does.</li>
 <li>Show the open-source licenses: keep the library's <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/blob/main/NOTICE">NOTICE</a> in your app's licenses screen (TinyASR Apache-2.0, Silero VAD MIT, YODAS CC BY 3.0).</li>
 </ul>
 
-<h2 id="trouble">10. Troubleshooting</h2>
-<table>
+<h2 id="trouble"><a class="anchor" href="#trouble">10. Troubleshooting</a></h2>
+<div class="tw"><table class="stack">
 <tr><td><code>isSupported()</code> is false</td><td>Not a 64-bit ARM Android 8+ device. On an emulator, use an arm64 image, or an x86_64 image of Android 11+ with native libraries extracted (<code>packaging.jniLibs.useLegacyPackaging = true</code>), as the example app does</td></tr>
 <tr><td><code>E_LANGUAGE</code></td><td>That language isn't in your build. Add it to <code>speechToTextLanguages</code> and rebuild</td></tr>
 <tr><td>Build can't download a pack</td><td>The first build needs internet. Or download the <code>.tzf.gz</code> files and set <code>speechToTextModelsDir</code></td></tr>
 <tr><td>Windows: <code>ninja: error: mkdir</code></td><td>The path is too long for Windows. Move the project to a short folder like <code>C:\dev\app</code></td></tr>
 <tr><td>Words are wrong</td><td>Check the language code. Speech recorded far from the mic, music and several people talking at once lower accuracy. Per-language error rates: <a href="https://dkaraush.github.io/tinyasr/benchmark.html">TinyASR benchmark</a></td></tr>
-</table>
+</table></div>
 <p>Still stuck? <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues/new/choose">Open an issue</a>.</p>
-<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
-</main></body>
+<footer class="foot">© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues">Report an issue</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = function () {
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  };
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+var wide = window.matchMedia('(min-width: 1000px)');
+document.querySelectorAll('.toc details').forEach(function (d) { d.open = wide.matches; });
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+});
+</script>
+</body>
 </html>

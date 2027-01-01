@@ -6,7 +6,7 @@
 ![Languages: 75](https://img.shields.io/badge/languages-75-FFDF4F.svg)
 ![Offline](https://img.shields.io/badge/works-offline-2A1537.svg)
 
-**[Documentation](https://callmemo-ai-web.vercel.app/library/)** · **[Guide](https://callmemo-ai-web.vercel.app/library/guide.html)** · **[API](https://callmemo-ai-web.vercel.app/library/api.html)** · **[Languages](https://callmemo-ai-web.vercel.app/library/languages.html)** · **[Demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest)**
+📖 **[Documentation](https://callmemo-ai-web.vercel.app/library/)** · **[Guide](https://callmemo-ai-web.vercel.app/library/guide.html)** · **[Recipes](https://callmemo-ai-web.vercel.app/library/recipes.html)** · **[API](https://callmemo-ai-web.vercel.app/library/api.html)** · **[Languages](https://callmemo-ai-web.vercel.app/library/languages.html)** · **[Try it in your browser](https://callmemo-ai-web.vercel.app/)**
 
 Speech to text for React Native that runs **fully on the phone**. It transcribes audio files or live microphone speech into lines of text with timestamps.
 
@@ -21,11 +21,33 @@ Model: TinyASR Zipformer INT4 (30 to 39 MB per pack), with Silero VAD for speech
 
 > Platform: **Android 8+ on 64-bit ARM** (arm64-v8a, nearly every phone since 2017). iOS isn't supported yet: there `isSupported()` returns `false`.
 
-**Try it:** [download the demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest) and install one on an Android phone.
+**Try it:** [in your browser](https://callmemo-ai-web.vercel.app/) (same models, nothing uploaded), or [download the demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest) for an Android phone.
+
+## Quick start
+
+```sh
+npm install react-native-offline-speech-to-text
+```
+
+```properties
+# android/gradle.properties: the languages to bundle (default: en)
+speechToTextLanguages=en,hi
+```
+
+```ts
+import SpeechToText from 'react-native-offline-speech-to-text';
+
+if (SpeechToText.isSupported()) {
+  const result = await SpeechToText.transcribeFile(uri, { language: 'auto' });
+  console.log(result.language, result.text);
+}
+```
+
+Rebuild the Android app, and that's it. The **[guide](https://callmemo-ai-web.vercel.app/library/guide.html)** covers everything step by step, and the **[recipes](https://callmemo-ai-web.vercel.app/library/recipes.html)** have copy-paste code: a file picker, a live-captions hook, a language picker, subtitles, error handling and Expo.
 
 ## Contents
 
-- [Install](#install)
+- [Quick start](#quick-start) · [Install](#install)
 - [Use](#use): [file](#transcribe-a-file), [microphone](#live-from-the-microphone), [which language is it?](#which-language-is-it), [start faster](#start-faster)
 - [API](#api) and [errors](#errors)
 - [Performance](#performance) · [Troubleshooting](#troubleshooting) · [Privacy](#privacy)

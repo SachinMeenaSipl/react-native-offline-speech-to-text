@@ -4,60 +4,80 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>react-native-offline-speech-to-text: speech to text on the phone, no internet</title>
 <meta name="description" content="Offline speech-to-text for React Native on Android. 75 languages with auto-detection, files or the microphone, fully on-device: no internet, no API key, no cloud.">
-<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2A1537">
+<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="docs.css">
 </head>
-<body><main>
-<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
-<nav class="top"><a href="index.html" class="on">Home</a> <a href="guide.html">Guide</a> <a href="api.html">API</a> <a href="languages.html">Languages</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="./"><span class="logo">STT</span><span>offline-speech-to-text</span></a>
+    <div class="ext"><a href="https://callmemo-ai-web.vercel.app/">Live demo</a><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a><a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></div>
+  </div>
+  <nav class="tabs" aria-label="Docs"><a href="index.html" class="on" aria-current="page">Home</a><a href="guide.html">Guide</a><a href="recipes.html">Recipes</a><a href="api.html">API</a><a href="languages.html">Languages</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<div class="shell">
+
+<main id="content" class="content">
 <h1>Speech to text for React Native, fully on the phone</h1>
 <p class="lead">Turn recordings and live speech into text with timestamps, in 75 languages. No internet, no API key, no per-minute cost, and the audio never leaves the device.</p>
 <p><span class="badge">Android</span> <span class="badge">75 languages</span> <span class="badge">Auto-detect</span> <span class="badge">Apache-2.0</span></p>
-<p><a href="guide.html"><b>Get started</b></a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Download the demo APKs</a> · <a href="languages.html">All languages</a></p>
+<div class="cta"><a class="btn" href="guide.html">Get started</a><a class="btn alt" href="https://callmemo-ai-web.vercel.app/">Try it in your browser</a><a class="btn alt" href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Demo APKs</a></div>
 
-<h2>Install</h2>
-<pre><code>npm install react-native-offline-speech-to-text</code></pre>
-<p>Pick languages in <code>android/gradle.properties</code>, then rebuild the Android app:</p>
-<pre><code>speechToTextLanguages=en,hi,ta</code></pre>
-<p>The build bundles those speech models into your app. The app never downloads anything.</p>
-
-<h2>Transcribe a file</h2>
-<pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
-
-if (SpeechToText.isSupported()) {
-  const result = await SpeechToText.transcribeFile(uri, {
-    language: &#x27;auto&#x27;,                 // or &#x27;en&#x27;, &#x27;hi&#x27;, &#x27;ta&#x27;, ...
-    onLine: (line) =&gt; console.log(line.start, line.text),
-  });
-  console.log(result.language, result.text);
-}</code></pre>
-
-<h2>Live from the microphone</h2>
-<pre><code>await SpeechToText.startListening({ language: &#x27;hi&#x27;, onLine: (l) =&gt; show(l.text) });
-// ...
-const result = await SpeechToText.stopListening();</code></pre>
-
-<h2>Why this library</h2>
-<div class="card">
-<p><b>Private by design.</b> The speech model runs inside your app. Nothing is uploaded, so there's nothing to declare as "collected" on Google Play.</p>
-<p><b>Works anywhere.</b> No signal, flight mode, or a server that's down: it still works.</p>
-<p><b>Indian and world languages.</b> Hindi with English words kept in English letters (Hinglish), Bengali, Tamil, Telugu, Marathi, Urdu, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, plus Arabic dialects, Chinese, Japanese, Korean and European languages.</p>
-<p><b>Small where it matters.</b> 30 to 39 MB per language pack, and you only bundle what you need.</p>
+<div class="features">
+<div><b>Private by design</b><span>The model runs inside your app. Nothing is uploaded, so there's nothing to declare as collected on Google Play.</span></div>
+<div><b>Live and files</b><span>Lines appear while someone talks, or from any audio or video file, with timestamps.</span></div>
+<div><b>75 languages</b><span>Hindi with Hinglish, Bengali, Tamil, Telugu, Marathi, Urdu, Arabic dialects, Chinese, Spanish and more. Auto-detect included.</span></div>
+<div><b>Small where it matters</b><span>Bundle only the languages you need: 30 to 39 MB each, chosen at build time.</span></div>
 </div>
 
-<h2>What's inside</h2>
-<table>
+<h2 id="quick-start"><a class="anchor" href="#quick-start">Quick start</a></h2>
+<ol class="steps">
+<li><b>Install</b><pre><code>npm install react-native-offline-speech-to-text</code></pre></li>
+<li><b>Pick languages</b> in <code>android/gradle.properties</code>, then rebuild the app<pre><code>speechToTextLanguages=en,hi</code></pre></li>
+<li><b>Transcribe</b><pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
+
+if (SpeechToText.isSupported()) {
+  const result = await SpeechToText.transcribeFile(uri, { language: &#x27;auto&#x27; });
+  console.log(result.language, result.text);
+}</code></pre></li>
+</ol>
+<p>Live microphone, language detection and everything else: read the <a href="guide.html">guide</a>, copy from the <a href="recipes.html">recipes</a>, or look up the <a href="api.html">API</a>.</p>
+
+<h2 id="what-s-inside"><a class="anchor" href="#what-s-inside">What's inside</a></h2>
+<div class="tw"><table class="stack">
 <tr><td>Speech model</td><td>TinyASR Zipformer, INT4 (Apache-2.0)</td></tr>
 <tr><td>Speech detection</td><td>Silero VAD (MIT)</td></tr>
 <tr><td>Language detection</td><td>tinylid, 78 languages</td></tr>
-<tr><td>Devices</td><td>Android 8+ on 64-bit ARM (nearly every phone sold since 2017)</td></tr>
+<tr><td>Devices</td><td>Android 8+ on 64-bit ARM (nearly every phone sold since 2017). iOS: not yet</td></tr>
 <tr><td>React Native</td><td>0.76+ with the New Architecture (TurboModule)</td></tr>
-</table>
+</table></div>
 
-<h2>Used in</h2>
+<h2 id="used-in"><a class="anchor" href="#used-in">Used in</a></h2>
 <div class="card">
 <p><b><a href="callmemo-ai/">CallMemo AI</a></b>: an Android app that writes what's said in your recordings, fully offline. <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Download the APK</a> · <a href="callmemo-ai/privacy.html">Privacy policy</a></p>
+<p><b><a href="https://callmemo-ai-web.vercel.app/">CallMemo AI Web</a></b>: the same models in the browser, for trying them before you build.</p>
 </div>
 <p class="soft">Built something with it? Open a pull request to add it here.</p>
-<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
-</main></body>
+<footer class="foot">© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/issues">Report an issue</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = function () {
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  };
+  pre.classList.add('has-copy');
+  pre.appendChild(b);
+});
+var wide = window.matchMedia('(min-width: 1000px)');
+document.querySelectorAll('.toc details').forEach(function (d) { d.open = wide.matches; });
+document.querySelectorAll('.toc a').forEach(function (a) {
+  a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+});
+</script>
+</body>
 </html>
