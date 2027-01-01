@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallMemo AI Web: speech to text in your browser, nothing uploaded</title>
+<meta name="description" content="Free speech to text that runs in your browser. Talk and see the words appear, or upload a recording. 75 languages including Hindi, English and Hinglish. Your audio never leaves your device.">
+<meta name="theme-color" content="#2A1537">
+<meta property="og:title" content="CallMemo AI Web: private speech to text">
+<meta property="og:description" content="Talk or upload audio, get the text with timestamps. Runs fully in your browser: nothing is uploaded.">
+<meta property="og:image" content="callmemo-ai/icon.png">
+<link rel="icon" href="callmemo-ai/icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="callmemo-ai/icon.png" alt=""><span>CallMemo AI <em>Web</em></span></a>
+    <nav>
+      <a href="library/">For developers</a>
+      <a href="callmemo-ai/">Android app</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <h1>Speech to text, right in your browser</h1>
+    <p>Talk and watch the words appear, or upload a recording. <b>Your audio never leaves this device</b>: the speech model runs on your computer or phone, not on a server.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel controls" aria-label="Transcribe">
+    <label class="field">
+      <span>Language</span>
+      <select id="lang"></select>
+    </label>
+    <div class="buttons">
+      <button id="mic" class="record" disabled><span class="dot"></span><span class="label">Record</span></button>
+      <label id="pick" class="secondary disabled">
+        <input id="file" type="file" accept="audio/*,video/*" disabled hidden>
+        Upload audio or video
+      </label>
+    </div>
+    <p class="hint">Or drop a file anywhere on this page. Works with mp3, m4a, wav, ogg, opus, flac, webm and video files.</p>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite">Starting the speech engine…</div>
+  <div id="bar" class="progress" hidden><div></div></div>
+
+  <section class="panel transcript" aria-label="Transcript">
+    <div class="transcript-head">
+      <h2>Transcript</h2>
+      <div class="tools">
+        <button id="copy" class="tool" disabled>Copy</button>
+        <button id="txt" class="tool" disabled>.txt</button>
+        <button id="srt" class="tool" disabled>.srt subtitles</button>
+        <button id="wav" class="tool" hidden>Save recording</button>
+        <button id="clear" class="tool" disabled>Clear</button>
+      </div>
+    </div>
+    <audio id="player" controls hidden></audio>
+    <div id="out" class="out"><p class="empty">Your words appear here. Pick a language, then press <b>Record</b> or upload a file.</p></div>
+  </section>
+
+  <section class="facts">
+    <div><b>Private</b><span>Transcribed on your device. No account, no upload, no tracking.</span></div>
+    <div><b>75 languages</b><span>Hindi and Hinglish, English, Bengali, Tamil, Telugu, Marathi, Urdu, Arabic, Chinese, Spanish and more.</span></div>
+    <div><b>Free and open source</b><span>Built on the TinyASR speech models. The same engine is a <a href="library/">React Native library</a>.</span></div>
+  </section>
+
+  <section class="panel how">
+    <h2>How it works</h2>
+    <ol>
+      <li>The first time you use a language, your browser downloads its speech model (30 to 39 MB) and keeps it, so next time it starts at once.</li>
+      <li>Your voice or file is turned into text by that model, inside this page. Nothing is sent anywhere.</li>
+      <li>Tap any word to hear that moment. Copy the text, or save it as a text file or subtitles.</li>
+    </ol>
+    <p class="soft">Best in a recent Chrome, Edge, Firefox or Safari. The first start in a language takes a few seconds; long files take a while on older phones.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="privacy.html">Privacy</a> · <a href="callmemo-ai/">CallMemo AI for Android</a> · <a href="callmemo-ai/privacy.html">App privacy policy</a> · <a href="library/">Developer library</a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a></p>
+  <p class="soft">Speech models: <a href="https://github.com/dkaraush/tinyasr">TinyASR</a> (Apache-2.0) and Silero VAD (MIT). © 2027 Sachin Meena · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></p>
+</footer>
+
+<div id="drop" class="drop" hidden><p>Drop the file to transcribe it</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
