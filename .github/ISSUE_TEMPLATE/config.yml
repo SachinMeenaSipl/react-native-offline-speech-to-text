@@ -1,8 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Feature Request 💡
-    url: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/discussions/new?category=ideas
-    about: If you have a feature request, please create a new discussion on GitHub.
-  - name: Discussions on GitHub 💬
-    url: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/discussions
-    about: If this library works as promised but you need help, please ask questions there.
+  - name: 📖 Documentation
+    url: https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/guide.html
+    about: The guide, API and language list.
+  - name: 🔒 Report a security problem
+    url: https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/security/advisories/new
+    about: Please report vulnerabilities privately.

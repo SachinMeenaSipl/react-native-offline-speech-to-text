@@ -21,3 +21,10 @@ table { border-collapse:collapse; width:100%; font-size:15px; }
 td, th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--tint); vertical-align:top; }
 .badge { display:inline-block; background:var(--marker); color:#1B0D22; font-weight:700; font-size:13px; padding:2px 10px; border-radius:20px; }
 .logo { width:64px; height:64px; border-radius:16px; background:var(--brand); display:grid; place-items:center; color:var(--marker); font-weight:800; font-size:24px; }
+nav.top { display:flex; flex-wrap:wrap; gap:6px 18px; margin:-8px 0 28px; font-size:15px; }
+nav.top a { text-decoration:none; color:var(--soft); }
+nav.top a.on, nav.top a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.toc { font-size:15px; columns:2; }
+.note { border-left:4px solid var(--marker); padding:4px 14px; background:var(--tint); border-radius:0 10px 10px 0; }
+h3 { font-size:18px; margin:24px 0 6px; }
+td code { white-space:nowrap; }

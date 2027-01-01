@@ -21,6 +21,7 @@
     "android/languages.json",
     "react-native.config.js",
     "NOTICE",
+    "CHANGELOG.md",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
@@ -64,7 +65,8 @@
   },
   "homepage": "https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
     "@jest/globals": "^29.7.0",

@@ -1,5 +1,13 @@
 # react-native-offline-speech-to-text
 
+[![npm version](https://img.shields.io/npm/v/react-native-offline-speech-to-text.svg)](https://www.npmjs.com/package/react-native-offline-speech-to-text)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Platform: Android](https://img.shields.io/badge/platform-Android-3DDC84.svg)
+![Languages: 75](https://img.shields.io/badge/languages-75-FFDF4F.svg)
+![Offline](https://img.shields.io/badge/works-offline-2A1537.svg)
+
+**[Documentation](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/)** · **[Guide](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/guide.html)** · **[API](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/api.html)** · **[Languages](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/languages.html)** · **[Demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest)**
+
 Speech to text for React Native that runs **fully on the phone**. It transcribes audio files or live microphone speech into lines of text with timestamps.
 
 - **Offline.** No internet, no API key, no per-minute cost. The audio never leaves the device.
@@ -13,7 +21,16 @@ Model: TinyASR Zipformer INT4 (30 to 39 MB per pack), with Silero VAD for speech
 
 > Platform: **Android 8+ on 64-bit ARM** (arm64-v8a, nearly every phone since 2017). iOS isn't supported yet: there `isSupported()` returns `false`.
 
-**Try it:** [download the demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest). Website and privacy: https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/
+**Try it:** [download the demo APKs](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest) and install one on an Android phone.
+
+## Contents
+
+- [Install](#install)
+- [Use](#use): [file](#transcribe-a-file), [microphone](#live-from-the-microphone), [which language is it?](#which-language-is-it), [start faster](#start-faster)
+- [API](#api) and [errors](#errors)
+- [Performance](#performance) · [Troubleshooting](#troubleshooting) · [Privacy](#privacy)
+- [Example app](#example-app) · [Languages](#languages)
+- [Contributing](#contributing) · [License](#license)
 
 ## Install
 
@@ -176,7 +193,7 @@ Measured on a 2-core cloud computer: **34 to 56 times faster than real time**, s
 
 ## Privacy
 
-The library has no network code, adds no permissions except what you declare, and keeps no audio. It stores only the unpacked model in the app's private no-backup folder. For Google Play's Data safety form, processing on the device alone isn't "collection". [Privacy note](https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/privacy.html)
+The library has no network code, adds no permissions except what you declare, and keeps no audio. It stores only the unpacked model in the app's private no-backup folder. For Google Play's Data safety form, processing on the device alone isn't "collection". [Privacy note](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/privacy.html)
 
 ## Example app
 
@@ -191,7 +208,7 @@ yarn example android
 
 Both apps are on the [Releases page](https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest) as APKs you can install on an Android phone.
 
-- **[CallMemo AI](https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/callmemo-ai/)**: an Android app that writes what's said in your recordings, fully offline, with the same engine. [Privacy policy](https://SachinMeenaSipl.github.io/react-native-offline-speech-to-text/callmemo-ai/privacy.html)
+- **[CallMemo AI](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/callmemo-ai/)**: an Android app that writes what's said in your recordings, fully offline, with the same engine. [Privacy policy](https://sachinmeenasipl.github.io/react-native-offline-speech-to-text/callmemo-ai/privacy.html)
 
 ## Languages
 
@@ -239,6 +256,20 @@ Pick the codes for `speechToTextLanguages`. Asking for any language of a pack bu
 | English `en`, Uzbek (Latin) `uz-Latn`, Uzbek (Latin, with Russian words) `uz-Latin-Russian`, Uzbek (Cyrillic) `uz-Cyrl` | 33 MB |
 
 English is also in the Persian, Khmer, Russian and Uzbek packs (`en-fa`, `en-km`, `en-ru-uk`, `uz`). Ask for `en,ru` and you get the one English + Russian + Ukrainian pack. Word error rates for each language are in [TinyASR's benchmark](https://dkaraush.github.io/tinyasr/benchmark.html).
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome.
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): set up the project, run the example app, the checks a pull request needs
+- [MAINTAINING.md](MAINTAINING.md): publish to npm, the GitHub Pages website, releases, updating the models
+- [CHANGELOG.md](CHANGELOG.md) · [SECURITY.md](SECURITY.md) (report vulnerabilities privately) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## Author
+
+**Sachin Meena**: [GitHub](https://github.com/SachinMeenaSipl) · sachin.meena.personal@gmail.com
+
+Speech models by the [TinyASR](https://github.com/dkaraush/tinyasr) project and [Silero](https://github.com/snakers4/silero-vad). Thank you!
 
 ## License
 

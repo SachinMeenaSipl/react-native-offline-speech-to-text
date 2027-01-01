@@ -66,6 +66,7 @@ The `package.json` file contains various scripts for common tasks:
 - `yarn test`: run unit tests with [Jest](https://jestjs.io/).
 - `yarn example start`: start the Metro server for the example app.
 - `yarn example android`: run the example app on Android.
+- `python scripts/build-docs.py`: rebuild the website pages in `docs/` and `src/languages.ts` after changing their text or `android/languages.json`.
 
 ### Sending a pull request
 
@@ -74,7 +75,7 @@ The `package.json` file contains various scripts for common tasks:
 When you're sending a pull request:
 
 - Prefer small pull requests focused on one change.
-- Verify that linters and tests are passing.
+- Verify that `yarn typecheck` and `yarn test` pass.
 - Review the documentation to make sure it looks good.
 - Follow the pull request template when opening a pull request.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
@@ -82,3 +83,16 @@ When you're sending a pull request:
 ### The speech engine
 
 `android/src/main/jniLibs/arm64-v8a/libcallmemo_asr.so` is a prebuilt Rust library (TinyASR with a small JNI layer). Its JNI entry points are bound to the internal class `com.callmemo.asr.NativeAsr`, so keep that class name and package as they are. The shared models (Silero VAD, tinypar, tinylid) are gzip files in `android/src/main/assets/offline-speech-to-text/`. Language packs aren't in the repository: `android/build.gradle` downloads the ones in `speechToTextLanguages` from the TinyASR commit pinned in `android/languages.json` and checks their git blob SHA-1. To move to a newer TinyASR, update that file (commit, sizes, SHA-1s, language codes), and rebuild the `.so` from the same commit, because the engine and the model format must match.
+
+### Project layout
+
+| Path | What |
+| --- | --- |
+| `src/` | JavaScript API (`index.tsx`), TurboModule spec, generated language list |
+| `android/src/main/java/com/offlinespeechtotext/` | Kotlin: `Speech` (the work), `Models` (packs), `AudioDecoder`, `Resampler`, the React Native module |
+| `android/build.gradle` | Picks, downloads and checks the language packs for `speechToTextLanguages` |
+| `android/languages.json` | Every TinyASR pack: file, size, SHA-1, language codes |
+| `example/` | Demo app |
+| `docs/` | Website (GitHub Pages), built by `scripts/build-docs.py` |
+
+Releases, npm publishing and the website setup are in [MAINTAINING.md](MAINTAINING.md).

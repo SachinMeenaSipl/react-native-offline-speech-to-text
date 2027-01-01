@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API · react-native-offline-speech-to-text</title>
+<meta name="description" content="API reference for react-native-offline-speech-to-text.">
+<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
+<nav class="top"><a href="index.html">Home</a> <a href="guide.html">Guide</a> <a href="api.html" class="on">API</a> <a href="languages.html">Languages</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
+<h1>API</h1>
+<pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
+// or: import { transcribeFile, startListening, ... } from &#x27;react-native-offline-speech-to-text&#x27;;</code></pre>
+<table>
+<tr><th>Function</th><th>Returns</th><th></th></tr>
+<tr><td><code>isSupported()</code></td><td><code>boolean</code></td><td>Can this device run the engine?</td></tr>
+<tr><td><code>getLanguages()</code></td><td><code>Language[]</code></td><td>Codes in this app's build</td></tr>
+<tr><td><code>getLanguageName(code)</code></td><td><code>string</code></td><td>English name: <code>ta</code> → Tamil</td></tr>
+<tr><td><code>detectLanguage(uri, candidates?)</code></td><td><code>Promise&lt;Detection&gt;</code></td><td>Language spoken in a file</td></tr>
+<tr><td><code>prepare(language?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Unpack and load ahead of time</td></tr>
+<tr><td><code>transcribeFile(uri, options?)</code></td><td><code>Promise&lt;Transcript&gt;</code></td><td>Text of an audio file</td></tr>
+<tr><td><code>startListening(options?)</code></td><td><code>Promise&lt;void&gt;</code></td><td>Turn the microphone on; resolves when it's on</td></tr>
+<tr><td><code>stopListening()</code></td><td><code>Promise&lt;Transcript&gt;</code></td><td>Stop and get everything that was said</td></tr>
+<tr><td><code>cancel()</code></td><td><code>void</code></td><td>Stop the running job (it rejects with <code>E_CANCELLED</code>)</td></tr>
+<tr><td><code>release()</code></td><td><code>Promise&lt;void&gt;</code></td><td>Free the loaded model's memory</td></tr>
+<tr><td><code>LANGUAGES</code></td><td>object</td><td>Every code the models know: <code>{ ta: ['Tamil', 'ta-te-kn-ml.tzf'], ... }</code></td></tr>
+</table>
+
+<h2>Options</h2>
+<h3>transcribeFile(uri, options)</h3>
+<table>
+<tr><td><code>language</code></td><td>A code from your build, or <code>'auto'</code>. Default <code>'en'</code></td></tr>
+<tr><td><code>onLine(line)</code></td><td>Each line as soon as it's ready</td></tr>
+<tr><td><code>onProgress(part)</code></td><td>0..1 through the file; negative when the length is unknown</td></tr>
+</table>
+<h3>startListening(options)</h3>
+<table>
+<tr><td><code>language</code></td><td>A code from your build. Default <code>'en'</code></td></tr>
+<tr><td><code>onLine(line)</code></td><td>Each line while the person speaks</td></tr>
+<tr><td><code>onLevel(level)</code></td><td>Microphone loudness 0..1</td></tr>
+<tr><td><code>onEnd(error)</code></td><td>Listening ended without <code>stopListening()</code>: <code>{ code, message }</code> or <code>null</code></td></tr>
+</table>
+
+<h2>Types</h2>
+<pre><code>type Language = &#x27;en&#x27; | &#x27;hi&#x27; | &#x27;ta&#x27; | &#x27;zh-Hant&#x27; | ... ; // see LANGUAGES
+
+interface Line { text: string; start: number; end: number } // seconds
+
+interface Transcript {
+  lines: Line[];
+  text: string;              // lines joined with \n
+  language: Language;        // used, or found with &#x27;auto&#x27;
+  audioSeconds: number;
+  processingSeconds: number; // writing the text
+  loadingSeconds: number;    // unpacking + loading (0 when already loaded)
+  threads: number;           // CPU cores used
+}
+
+interface Detection { language: Language | null; confidence: number } // 0..1</code></pre>
+
+<h2>Errors</h2>
+<p>Rejected promises are <code>Error</code>s with a <code>code</code>:</p>
+<table>
+<tr><td><code>E_UNSUPPORTED</code></td><td>Not a 64-bit ARM Android 8+ device, or iOS</td></tr>
+<tr><td><code>E_LANGUAGE</code></td><td>No model for this language in the app (add it to <code>speechToTextLanguages</code>), or <code>'auto'</code> for the microphone</td></tr>
+<tr><td><code>E_NO_SPEECH</code></td><td><code>'auto'</code> found no speech to tell the language from</td></tr>
+<tr><td><code>E_BUSY</code></td><td>Another job is running</td></tr>
+<tr><td><code>E_CANCELLED</code></td><td><code>cancel()</code> was called</td></tr>
+<tr><td><code>E_PERMISSION</code></td><td>No microphone permission</td></tr>
+<tr><td><code>E_AUDIO</code></td><td>The file can't be read as audio</td></tr>
+<tr><td><code>E_MEMORY</code></td><td>The phone ran out of memory</td></tr>
+<tr><td><code>E_FAILED</code></td><td>Anything else; see <code>message</code></td></tr>
+</table>
+<pre><code>try {
+  await SpeechToText.transcribeFile(uri, { language: &#x27;ta&#x27; });
+} catch (e: any) {
+  if (e.code === &#x27;E_LANGUAGE&#x27;) showMessage(&#x27;Tamil is not in this app yet&#x27;);
+}</code></pre>
+
+<h2>Gradle properties</h2>
+<table>
+<tr><td><code>speechToTextLanguages</code></td><td>Codes to bundle, comma separated, or <code>all</code>. Default <code>en</code></td></tr>
+<tr><td><code>speechToTextModelsDir</code></td><td>Folder with <code>*.tzf.gz</code> files to use instead of downloading</td></tr>
+</table>
+<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main></body>
+</html>

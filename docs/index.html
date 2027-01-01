@@ -8,10 +8,11 @@
 </head>
 <body><main>
 <header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
+<nav class="top"><a href="index.html" class="on">Home</a> <a href="guide.html">Guide</a> <a href="api.html">API</a> <a href="languages.html">Languages</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></nav>
 <h1>Speech to text for React Native, fully on the phone</h1>
-<p class="lead">Turn recordings and live speech into text with timestamps. No internet, no API key, no per-minute cost, and the audio never leaves the device.</p>
+<p class="lead">Turn recordings and live speech into text with timestamps, in 75 languages. No internet, no API key, no per-minute cost, and the audio never leaves the device.</p>
 <p><span class="badge">Android</span> <span class="badge">75 languages</span> <span class="badge">Auto-detect</span> <span class="badge">Apache-2.0</span></p>
-<p><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest"><b>Download the demo APKs</b></a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> · <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></p>
+<p><a href="guide.html"><b>Get started</b></a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Download the demo APKs</a> · <a href="languages.html">All languages</a></p>
 
 <h2>Install</h2>
 <pre><code>npm install react-native-offline-speech-to-text</code></pre>
@@ -20,42 +21,43 @@
 <p>The build bundles those speech models into your app. The app never downloads anything.</p>
 
 <h2>Transcribe a file</h2>
-<pre><code>import SpeechToText from 'react-native-offline-speech-to-text';
+<pre><code>import SpeechToText from &#x27;react-native-offline-speech-to-text&#x27;;
 
 if (SpeechToText.isSupported()) {
   const result = await SpeechToText.transcribeFile(uri, {
-    language: 'auto',                 // or 'en', 'hi', 'ta', ...
+    language: &#x27;auto&#x27;,                 // or &#x27;en&#x27;, &#x27;hi&#x27;, &#x27;ta&#x27;, ...
     onLine: (line) =&gt; console.log(line.start, line.text),
   });
-  console.log(result.text);
+  console.log(result.language, result.text);
 }</code></pre>
 
 <h2>Live from the microphone</h2>
-<pre><code>await SpeechToText.startListening({ language: 'hi', onLine: (l) =&gt; show(l.text) });
+<pre><code>await SpeechToText.startListening({ language: &#x27;hi&#x27;, onLine: (l) =&gt; show(l.text) });
 // ...
 const result = await SpeechToText.stopListening();</code></pre>
-<p class="soft">Add <code>android.permission.RECORD_AUDIO</code> to your app and ask for it first.</p>
+
+<h2>Why this library</h2>
+<div class="card">
+<p><b>Private by design.</b> The speech model runs inside your app. Nothing is uploaded, so there's nothing to declare as "collected" on Google Play.</p>
+<p><b>Works anywhere.</b> No signal, flight mode, or a server that's down: it still works.</p>
+<p><b>Indian and world languages.</b> Hindi with English words kept in English letters (Hinglish), Bengali, Tamil, Telugu, Marathi, Urdu, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, plus Arabic dialects, Chinese, Japanese, Korean and European languages.</p>
+<p><b>Small where it matters.</b> 30 to 39 MB per language pack, and you only bundle what you need.</p>
+</div>
 
 <h2>What's inside</h2>
 <table>
 <tr><td>Speech model</td><td>TinyASR Zipformer, INT4 (Apache-2.0)</td></tr>
 <tr><td>Speech detection</td><td>Silero VAD (MIT)</td></tr>
-<tr><td>Languages</td><td>75 languages, 94 codes with dialects and scripts: English, Hindi (and Hinglish), Bengali, Tamil, Telugu, Marathi, Urdu, Gujarati, Punjabi, Arabic dialects, Chinese, Japanese, Korean, Spanish, French, German, Russian and more</td></tr>
-<tr><td>Language detection</td><td>tinylid, 78 languages (<code>language: 'auto'</code>)</td></tr>
+<tr><td>Language detection</td><td>tinylid, 78 languages</td></tr>
 <tr><td>Devices</td><td>Android 8+ on 64-bit ARM (nearly every phone sold since 2017)</td></tr>
-<tr><td>Size</td><td>30 to 39 MB per language pack (one pack often covers several languages) + 6.5 MB shared</td></tr>
+<tr><td>React Native</td><td>0.76+ with the New Architecture (TurboModule)</td></tr>
 </table>
-
-<p>Full guide and API: <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text#readme">README on GitHub</a></p>
-
-<h2>Privacy</h2>
-<p>The library has no network code and collects nothing. Audio and text stay in your app. See <a href="privacy.html">the library's privacy note</a>.</p>
 
 <h2>Used in</h2>
 <div class="card">
 <p><b><a href="callmemo-ai/">CallMemo AI</a></b>: an Android app that writes what's said in your recordings, fully offline. <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Download the APK</a> · <a href="callmemo-ai/privacy.html">Privacy policy</a></p>
 </div>
-
-<footer>© 2027 Sachin Meena · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+<p class="soft">Built something with it? Open a pull request to add it here.</p>
+<footer>© 2027 Sachin Meena · Apache-2.0 · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">Source on GitHub</a> · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
 </main></body>
 </html>
