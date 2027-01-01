@@ -2,12 +2,12 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-callmemo-asr": ["./src/index"]
+      "react-native-offline-speech-to-text": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "customConditions": [
-      "react-native-callmemo-asr-source",
+      "react-native-offline-speech-to-text-source",
       "react-native-strict-api"
     ],
     "esModuleInterop": true,

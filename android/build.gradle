@@ -1,4 +1,7 @@
-ext.CallmemoAsr = [
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+ext.OfflineSpeechToText = [
   minSdkVersion: 24,
   compileSdkVersion: 36
 ]
@@ -7,10 +10,8 @@ ext.getExtOrDefault = { prop ->
   if (rootProject.ext.has(prop)) {
     return rootProject.ext.get(prop)
   }
-
-  return CallmemoAsr[prop]
+  return OfflineSpeechToText[prop]
 }
-
 
 apply plugin: "com.android.library"
 
@@ -18,18 +19,136 @@ if (project.extensions.findByName("kotlin") == null) {
   apply plugin: "kotlin-android"
 }
 
-
 apply plugin: "com.facebook.react"
 
+// ---------------------------------------------------------------------------------------------------------------
+// Speech models. The app lists its languages in android/gradle.properties, for example:
+//   speechToTextLanguages=en,hi,ta
+// (default: en; "all" = every language, about 1.3 GB). Each language comes in a pack of 30 to 39 MB, and one pack
+// often covers several languages (en-es-it-pt, hi-mr-ur, ...). The packs are downloaded once at build time from the
+// pinned TinyASR commit in languages.json, checked, cached in ~/.gradle/caches/offline-speech-to-text and bundled
+// into the app. The app itself never downloads anything.
+//   speechToTextModelsDir=/path/to/models   use local *.tzf.gz files instead of downloading (offline builds)
+// ---------------------------------------------------------------------------------------------------------------
+def catalog = new JsonSlurper().parse(file("languages.json"), "UTF-8")
+def wanted = (rootProject.findProperty("speechToTextLanguages") ?: "en").toString()
+  .split(",").collect { it.trim() }.findAll { it }
+def localModels = rootProject.findProperty("speechToTextModelsDir")?.toString()
+
+def baseOf = { String code -> code.toLowerCase().split("[-_]")[0] }
+// "uz" matches "uz-Latn", "zh" matches "zh-Hans"; an exact code ("hi-Deva") matches only itself
+def covers = { pack, String code ->
+  pack.languages.any { it.equalsIgnoreCase(code) } ||
+    (!(code =~ /[-_]/) && pack.languages.any { baseOf(it) == code.toLowerCase() })
+}
+
+def selectPacks = { List<String> codes ->
+  if (codes.size() == 1 && codes[0].equalsIgnoreCase("all")) return catalog.packs
+  def chosen = []
+  def unknown = []
+  codes.each { code ->
+    if (chosen.any { covers(it, code) }) return
+    def candidates = catalog.packs.findAll { covers(it, code) }
+    if (candidates.isEmpty()) { unknown << code; return }
+    // the pack that covers most of the wanted languages; then the language's own pack; then the catalog order
+    chosen << candidates.max { p ->
+      codes.count { covers(p, it) } * 10000 + (catalog.preferred[code.toLowerCase()] == p.file ? 1000 : 0) - catalog.packs.indexOf(p)
+    }
+  }
+  if (!unknown.isEmpty()) {
+    throw new GradleException("react-native-offline-speech-to-text: no speech model for ${unknown.join(', ')}. " +
+      "Check speechToTextLanguages in gradle.properties; the codes are listed in the README.")
+  }
+  return chosen
+}
+
+def selected = selectPacks(wanted)
+def modelsDir = layout.buildDirectory.dir("generated/speechModels").get().asFile
+def cacheDir = new File(gradle.gradleUserHomeDir, "caches/offline-speech-to-text/${catalog.commit}")
+
+def blobSha1 = { File f ->
+  def md = MessageDigest.getInstance("SHA-1")
+  md.update("blob ${f.length()}\u0000".getBytes("UTF-8"))
+  f.withInputStream { input ->
+    byte[] b = new byte[1 << 16]
+    for (int n; (n = input.read(b)) > 0;) md.update(b, 0, n)
+  }
+  md.digest().encodeHex().toString()
+}
+
+def download = { String url, File to, String name, long size ->
+  to.parentFile.mkdirs()
+  def part = new File(to.path + ".part")
+  Exception last = null
+  for (int attempt = 1; attempt <= 3; attempt++) {
+    try {
+      logger.lifecycle("react-native-offline-speech-to-text: downloading ${name} (${(size / 1048576).round(1)} MB), once")
+      def conn = new URL(url).openConnection()
+      conn.connectTimeout = 30000
+      conn.readTimeout = 60000
+      conn.inputStream.withStream { input -> part.withOutputStream { out -> out << input } }
+      if (to.exists()) to.delete()
+      if (!part.renameTo(to)) throw new IOException("can't save ${to}")
+      return
+    } catch (Exception e) {
+      last = e
+      part.delete()
+    }
+  }
+  throw new GradleException("react-native-offline-speech-to-text: can't download ${name}: ${last}. " +
+    "Check the internet connection, or set speechToTextModelsDir to a folder with the .tzf.gz files.", last)
+}
+
+def prepareSpeechModels = tasks.register("prepareSpeechModels") {
+  description = "Downloads (once), checks and bundles the speech models for speechToTextLanguages"
+  inputs.property("packs", selected.collect { it.file + ":" + it.sha1 })
+  inputs.property("localModels", localModels ?: "")
+  outputs.dir(modelsDir)
+  doLast {
+    def dir = new File(modelsDir, "offline-speech-to-text")
+    modelsDir.deleteDir()
+    dir.mkdirs()
+    selected.each { p ->
+      def gz = p.file + ".gz"
+      File source
+      if (localModels) {
+        source = new File(localModels, gz)
+        if (!source.exists()) throw new GradleException("react-native-offline-speech-to-text: ${source} is missing")
+      } else {
+        source = new File(cacheDir, gz)
+        if (!source.exists() || source.length() != (p.size as long)) {
+          download(catalog.url.replace("{file}", p.file), source, gz, p.size as long)
+        }
+      }
+      if (blobSha1(source) != p.sha1) {
+        if (!localModels) source.delete()
+        throw new GradleException("react-native-offline-speech-to-text: ${gz} is damaged or a different version " +
+          "(expected the file from TinyASR commit ${catalog.commit}). Build again to download it afresh.")
+      }
+      java.nio.file.Files.copy(source.toPath(), new File(dir, p.file + ".pack").toPath())
+    }
+    new File(dir, "languages.txt").setText(selected.collect { it.file + "\t" + it.languages.join(",") }.join("\n") + "\n", "UTF-8")
+  }
+}
+
 android {
-  namespace "com.callmemoasr"
+  namespace "com.offlinespeechtotext"
 
   compileSdkVersion getExtOrDefault("compileSdkVersion")
 
   defaultConfig {
     minSdkVersion getExtOrDefault("minSdkVersion")
+    consumerProguardFiles "consumer-rules.pro"
+  }
+
+  sourceSets {
+    main {
+      assets.srcDirs += [modelsDir]
+    }
   }
 }
+
+tasks.named("preBuild").configure { dependsOn(prepareSpeechModels) }
 
 dependencies {
   implementation "com.facebook.react:react-android"

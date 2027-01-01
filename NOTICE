@@ -1,0 +1,51 @@
+react-native-offline-speech-to-text
+Copyright 2027 Sachin Meena
+Licensed under the Apache License 2.0 (see LICENSE).
+
+This package contains open-source parts. Thank you to their authors.
+
+----------------------------------------------------------------------
+TinyASR: speech recognition engine, Zipformer INT4 speech models, tinypar and tinylid
+  (android/src/main/jniLibs; android/src/main/assets: tinypar.tpar.pack, tinylid.bin.pack;
+  the language packs that the build downloads from the TinyASR repository into your app)
+Apache License 2.0
+https://github.com/dkaraush/tinyasr
+
+The models were trained mostly on YODAS v3 (ESPnet), a collection of
+Creative Commons licensed audio, under CC BY 3.0:
+https://huggingface.co/datasets/espnet/yodas3
+https://creativecommons.org/licenses/by/3.0/
+
+----------------------------------------------------------------------
+Silero VAD: finds where speech starts and stops
+  (android/src/main/assets/offline-speech-to-text/silero_vad.onnx.pack)
+MIT License
+Copyright (c) 2020-present Silero Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+Rust libraries compiled into the engine: jni, jni-sys, cesu8, combine, bytes,
+memchr, log, thiserror, cfg-if, libc
+MIT License or Apache License 2.0, at the choice of the user.
+Copyright the Rust project developers and each library's authors.
+
+----------------------------------------------------------------------
+Example app sample audio (example/android/app/src/main/res/raw/sample.flac):
+John F. Kennedy, inaugural address, 1961. Public domain.

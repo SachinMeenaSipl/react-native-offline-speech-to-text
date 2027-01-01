@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>react-native-offline-speech-to-text: speech to text on the phone, no internet</title>
+<meta name="description" content="Offline speech-to-text for React Native on Android. 75 languages with auto-detection, files or the microphone, fully on-device: no internet, no API key, no cloud.">
+<link rel="icon" href="callmemo-ai/icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><div class="logo">STT</div><a href="./">offline-speech-to-text</a></header>
+<h1>Speech to text for React Native, fully on the phone</h1>
+<p class="lead">Turn recordings and live speech into text with timestamps. No internet, no API key, no per-minute cost, and the audio never leaves the device.</p>
+<p><span class="badge">Android</span> <span class="badge">75 languages</span> <span class="badge">Auto-detect</span> <span class="badge">Apache-2.0</span></p>
+<p><a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest"><b>Download the demo APKs</b></a> · <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text">GitHub</a> · <a href="https://www.npmjs.com/package/react-native-offline-speech-to-text">npm</a></p>
+
+<h2>Install</h2>
+<pre><code>npm install react-native-offline-speech-to-text</code></pre>
+<p>Pick languages in <code>android/gradle.properties</code>, then rebuild the Android app:</p>
+<pre><code>speechToTextLanguages=en,hi,ta</code></pre>
+<p>The build bundles those speech models into your app. The app never downloads anything.</p>
+
+<h2>Transcribe a file</h2>
+<pre><code>import SpeechToText from 'react-native-offline-speech-to-text';
+
+if (SpeechToText.isSupported()) {
+  const result = await SpeechToText.transcribeFile(uri, {
+    language: 'auto',                 // or 'en', 'hi', 'ta', ...
+    onLine: (line) =&gt; console.log(line.start, line.text),
+  });
+  console.log(result.text);
+}</code></pre>
+
+<h2>Live from the microphone</h2>
+<pre><code>await SpeechToText.startListening({ language: 'hi', onLine: (l) =&gt; show(l.text) });
+// ...
+const result = await SpeechToText.stopListening();</code></pre>
+<p class="soft">Add <code>android.permission.RECORD_AUDIO</code> to your app and ask for it first.</p>
+
+<h2>What's inside</h2>
+<table>
+<tr><td>Speech model</td><td>TinyASR Zipformer, INT4 (Apache-2.0)</td></tr>
+<tr><td>Speech detection</td><td>Silero VAD (MIT)</td></tr>
+<tr><td>Languages</td><td>75 languages, 94 codes with dialects and scripts: English, Hindi (and Hinglish), Bengali, Tamil, Telugu, Marathi, Urdu, Gujarati, Punjabi, Arabic dialects, Chinese, Japanese, Korean, Spanish, French, German, Russian and more</td></tr>
+<tr><td>Language detection</td><td>tinylid, 78 languages (<code>language: 'auto'</code>)</td></tr>
+<tr><td>Devices</td><td>Android 8+ on 64-bit ARM (nearly every phone sold since 2017)</td></tr>
+<tr><td>Size</td><td>30 to 39 MB per language pack (one pack often covers several languages) + 6.5 MB shared</td></tr>
+</table>
+
+<p>Full guide and API: <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text#readme">README on GitHub</a></p>
+
+<h2>Privacy</h2>
+<p>The library has no network code and collects nothing. Audio and text stay in your app. See <a href="privacy.html">the library's privacy note</a>.</p>
+
+<h2>Used in</h2>
+<div class="card">
+<p><b><a href="callmemo-ai/">CallMemo AI</a></b>: an Android app that writes what's said in your recordings, fully offline. <a href="https://github.com/SachinMeenaSipl/react-native-offline-speech-to-text/releases/latest">Download the APK</a> · <a href="callmemo-ai/privacy.html">Privacy policy</a></p>
+</div>
+
+<footer>© 2027 Sachin Meena · <a href="mailto:sachin.meena.personal@gmail.com">Contact</a></footer>
+</main></body>
+</html>

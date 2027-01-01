@@ -1,0 +1,475 @@
+{
+ "source": "https://github.com/dkaraush/tinyasr",
+ "commit": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+ "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/{file}.gz",
+ "note": "sha1 is the git blob hash of the .gz file at that commit: sha1(\"blob <size>\\0\" + bytes)",
+ "preferred": {
+  "en": "en-es-it-pt.tzf",
+  "fa": "fa.tzf",
+  "bn": "bn.tzf"
+ },
+ "names": {
+  "am": "Amharic",
+  "ar": "Arabic (Modern Standard)",
+  "ar-EG": "Arabic (Egyptian)",
+  "ar-Levantine": "Arabic (Levantine)",
+  "ar-Gulf": "Arabic (Gulf)",
+  "ar-IQ": "Arabic (Iraqi)",
+  "ar-MA": "Arabic (Moroccan)",
+  "ar-DZ": "Arabic (Algerian)",
+  "ar-TN": "Arabic (Tunisian)",
+  "ar-LY": "Arabic (Libyan)",
+  "ar-SD": "Arabic (Sudanese)",
+  "ar-YE": "Arabic (Yemeni)",
+  "ar-MR": "Arabic (Mauritanian)",
+  "be": "Belarusian",
+  "bg": "Bulgarian",
+  "sr": "Serbian (Cyrillic)",
+  "sr_latn": "Serbian (Latin)",
+  "hr": "Croatian",
+  "bs": "Bosnian",
+  "sl": "Slovenian",
+  "mk": "Macedonian",
+  "bn": "Bengali",
+  "el": "Greek",
+  "en": "English",
+  "es": "Spanish",
+  "it": "Italian",
+  "pt": "Portuguese",
+  "fa": "Persian",
+  "km": "Khmer",
+  "ru": "Russian",
+  "uk": "Ukrainian",
+  "fr": "French",
+  "de": "German",
+  "gu": "Gujarati",
+  "pa": "Punjabi",
+  "si": "Sinhala",
+  "or": "Odia",
+  "as": "Assamese",
+  "he": "Hebrew",
+  "hi": "Hindi (with English words in Latin letters)",
+  "hi-Deva": "Hindi (all in Devanagari)",
+  "mr": "Marathi (with English words in Latin letters)",
+  "mr-Deva": "Marathi (all in Devanagari)",
+  "ur": "Urdu",
+  "hu": "Hungarian",
+  "fi": "Finnish",
+  "et": "Estonian",
+  "id": "Indonesian",
+  "ms": "Malay",
+  "ja": "Japanese (Kanji + Kana)",
+  "ja-Hira": "Japanese (Hiragana)",
+  "ja-Kana": "Japanese (Katakana)",
+  "ka": "Georgian",
+  "hy": "Armenian",
+  "kk": "Kazakh",
+  "ky": "Kyrgyz",
+  "ko": "Korean",
+  "ku-Kurmanji": "Kurdish (Kurmanji)",
+  "ku-Sorani": "Kurdish (Sorani)",
+  "lt": "Lithuanian",
+  "lv": "Latvian",
+  "mn": "Mongolian",
+  "my": "Burmese",
+  "nl": "Dutch",
+  "sv": "Swedish",
+  "no-Bokmål": "Norwegian (Bokmål)",
+  "no-Nynorsk": "Norwegian (Nynorsk)",
+  "da": "Danish",
+  "is": "Icelandic",
+  "af": "Afrikaans",
+  "pl": "Polish",
+  "cs": "Czech",
+  "sk": "Slovak",
+  "ro": "Romanian",
+  "sq": "Albanian",
+  "ta": "Tamil",
+  "te": "Telugu",
+  "kn": "Kannada",
+  "ml": "Malayalam",
+  "tg": "Tajik",
+  "th": "Thai",
+  "lo": "Lao",
+  "tk": "Turkmen",
+  "tr": "Turkish",
+  "az": "Azerbaijani",
+  "tt": "Tatar",
+  "ba": "Bashkir",
+  "uz-Latn": "Uzbek (Latin)",
+  "uz-Latin-Russian": "Uzbek (Latin, with Russian words)",
+  "uz-Cyrl": "Uzbek (Cyrillic)",
+  "vi": "Vietnamese",
+  "yue": "Cantonese",
+  "zh-Hans": "Chinese (Simplified)",
+  "zh-Hant": "Chinese (Traditional)"
+ },
+ "packs": [
+  {
+   "file": "am.tzf",
+   "size": 36730123,
+   "sha1": "16a7dd25be899759c681947841406842d7687f32",
+   "languages": [
+    "am"
+   ]
+  },
+  {
+   "file": "ar.tzf",
+   "size": 31288207,
+   "sha1": "e5b5af55e1ffcb6a8810ac80c3f84070c519e02d",
+   "languages": [
+    "ar",
+    "ar-EG",
+    "ar-Levantine",
+    "ar-Gulf",
+    "ar-IQ",
+    "ar-MA",
+    "ar-DZ",
+    "ar-TN",
+    "ar-LY",
+    "ar-SD",
+    "ar-YE",
+    "ar-MR"
+   ]
+  },
+  {
+   "file": "be.tzf",
+   "size": 36771925,
+   "sha1": "4511fad2161cfce94c09f848f9a7ce9930f0c2af",
+   "languages": [
+    "be"
+   ]
+  },
+  {
+   "file": "bg-sr-hr-bs-sl-mk.tzf",
+   "size": 36792926,
+   "sha1": "b9ac452fb4267758da0232cb4420d6fa2fa7e804",
+   "languages": [
+    "bg",
+    "sr",
+    "sr_latn",
+    "hr",
+    "bs",
+    "sl",
+    "mk"
+   ]
+  },
+  {
+   "file": "bn.tzf",
+   "size": 35834382,
+   "sha1": "ee34ebaeaf5d2688142e9a1fb9daab21744f19a0",
+   "languages": [
+    "bn"
+   ]
+  },
+  {
+   "file": "el.tzf",
+   "size": 35845004,
+   "sha1": "5818dac493899ecc51719473660717419e3ff072",
+   "languages": [
+    "el"
+   ]
+  },
+  {
+   "file": "en-es-it-pt.tzf",
+   "size": 32201841,
+   "sha1": "fa7fd4dd5521159511303a93b307cef17dfbd7b7",
+   "languages": [
+    "en",
+    "es",
+    "it",
+    "pt"
+   ]
+  },
+  {
+   "file": "en-fa.tzf",
+   "size": 30111631,
+   "sha1": "7e05ada18689b74815f301c02157c898bbd855a5",
+   "languages": [
+    "en",
+    "fa"
+   ]
+  },
+  {
+   "file": "en-km.tzf",
+   "size": 30127841,
+   "sha1": "d27d2c9df9ecf6fdb60a7a4f5a08e22a402c2264",
+   "languages": [
+    "en",
+    "km"
+   ]
+  },
+  {
+   "file": "en-ru-uk.tzf",
+   "size": 33400935,
+   "sha1": "b3c9fc7d8f0270eaeae847dfb85d43e81450308f",
+   "languages": [
+    "en",
+    "ru",
+    "uk"
+   ]
+  },
+  {
+   "file": "fa.tzf",
+   "size": 35815700,
+   "sha1": "548616f1c77cf1bc24e23b851b1d4f83310f2871",
+   "languages": [
+    "fa"
+   ]
+  },
+  {
+   "file": "fr-de.tzf",
+   "size": 32274593,
+   "sha1": "12ade73014b8d33d2b7b12fa23b8e8fd5e9180e0",
+   "languages": [
+    "fr",
+    "de"
+   ]
+  },
+  {
+   "file": "gu-bn-pa-si-or-as.tzf",
+   "size": 38290793,
+   "sha1": "55dd275c1bdfaf5ed1d01f5681bac8d145a0c1f2",
+   "languages": [
+    "gu",
+    "bn",
+    "pa",
+    "si",
+    "or",
+    "as"
+   ]
+  },
+  {
+   "file": "he.tzf",
+   "size": 37799563,
+   "sha1": "31950e1a4d12af7f8964f91aefaf7d0b8449eb45",
+   "languages": [
+    "he"
+   ]
+  },
+  {
+   "file": "hi-mr-ur.tzf",
+   "size": 31845599,
+   "sha1": "27176a4e7ca0cb5f1b4fe709a5c60c257c372aeb",
+   "languages": [
+    "hi",
+    "hi-Deva",
+    "mr",
+    "mr-Deva",
+    "ur"
+   ]
+  },
+  {
+   "file": "hu-fi-et.tzf",
+   "size": 37774766,
+   "sha1": "06470ed242f8447ce4fbd9ff5474ab6a1bc18161",
+   "languages": [
+    "hu",
+    "fi",
+    "et"
+   ]
+  },
+  {
+   "file": "id-ms.tzf",
+   "size": 31307751,
+   "sha1": "e62b09365ba24bfeb475a8704dd6c37104669bf6",
+   "languages": [
+    "id",
+    "ms"
+   ]
+  },
+  {
+   "file": "ja.tzf",
+   "size": 38764152,
+   "sha1": "72c82e4d2acc91d8a00adabec8f50d2e7c1266e4",
+   "languages": [
+    "ja",
+    "ja-Hira",
+    "ja-Kana"
+   ]
+  },
+  {
+   "file": "ka-hy.tzf",
+   "size": 36813389,
+   "sha1": "912d07579523bce90740b97f6c34507873ecd3dd",
+   "languages": [
+    "ka",
+    "hy"
+   ]
+  },
+  {
+   "file": "kk-ky.tzf",
+   "size": 37766871,
+   "sha1": "2c7ee4f5d434a94861f4b47bc2fa406a59605ee1",
+   "languages": [
+    "kk",
+    "ky"
+   ]
+  },
+  {
+   "file": "ko.tzf",
+   "size": 37771646,
+   "sha1": "f9bdfb76ffc02fc10a2ae16b1b759f62f5679b08",
+   "languages": [
+    "ko"
+   ]
+  },
+  {
+   "file": "ku.tzf",
+   "size": 36787172,
+   "sha1": "de6b8d4792a4e1aaaba0ccf8cc228ff0fa72f65a",
+   "languages": [
+    "ku-Kurmanji",
+    "ku-Sorani"
+   ]
+  },
+  {
+   "file": "lt-lv.tzf",
+   "size": 36807639,
+   "sha1": "86b59bf69fd4cba0d93dbf651f8c6f20320f57d8",
+   "languages": [
+    "lt",
+    "lv"
+   ]
+  },
+  {
+   "file": "mn.tzf",
+   "size": 36715471,
+   "sha1": "a41a44c3da359041fa0ba9e0a9220cd4bd11a799",
+   "languages": [
+    "mn"
+   ]
+  },
+  {
+   "file": "my.tzf",
+   "size": 35838550,
+   "sha1": "43675ed1906ef782fd3e6638925d9512b7a50d9a",
+   "languages": [
+    "my"
+   ]
+  },
+  {
+   "file": "nl-sv-no-da-is-af.tzf",
+   "size": 38278216,
+   "sha1": "3899856af968762647f00c6d296a93497e87b93b",
+   "languages": [
+    "nl",
+    "sv",
+    "no-Bokmål",
+    "no-Nynorsk",
+    "da",
+    "is",
+    "af"
+   ]
+  },
+  {
+   "file": "pl-cs-sk.tzf",
+   "size": 31813790,
+   "sha1": "793fdfaa21522e330f0e2d62b8bd8154be4d40df",
+   "languages": [
+    "pl",
+    "cs",
+    "sk"
+   ]
+  },
+  {
+   "file": "ro-sq.tzf",
+   "size": 36809390,
+   "sha1": "46092b338d97dc2892daa5025f33ea5ce5cccf6c",
+   "languages": [
+    "ro",
+    "sq"
+   ]
+  },
+  {
+   "file": "ta-te-kn-ml.tzf",
+   "size": 38749394,
+   "sha1": "023013fca051f4992c716fc187a42eb3ffd15deb",
+   "languages": [
+    "ta",
+    "te",
+    "kn",
+    "ml"
+   ]
+  },
+  {
+   "file": "tg.tzf",
+   "size": 36742404,
+   "sha1": "4890e8659d226ac50c34392eb592f522c1387aa7",
+   "languages": [
+    "tg"
+   ]
+  },
+  {
+   "file": "th-lo.tzf",
+   "size": 36804890,
+   "sha1": "63c26a1290c918b402e7cb198f3a9e934bc73ff5",
+   "languages": [
+    "th",
+    "lo"
+   ]
+  },
+  {
+   "file": "tk.tzf",
+   "size": 36778359,
+   "sha1": "4747052681da3087fc354083ac8924fad98e2e24",
+   "languages": [
+    "tk"
+   ]
+  },
+  {
+   "file": "tr-az.tzf",
+   "size": 31313514,
+   "sha1": "1aaa2c366bd33dc6d269f126d5704a2b4aecc2c7",
+   "languages": [
+    "tr",
+    "az"
+   ]
+  },
+  {
+   "file": "tt-ba.tzf",
+   "size": 37754690,
+   "sha1": "a1416247f9cfb009222f5ae4fe6ee2463b132fdb",
+   "languages": [
+    "tt",
+    "ba"
+   ]
+  },
+  {
+   "file": "uz.tzf",
+   "size": 34192850,
+   "sha1": "c401f86636f691edb358866ac1deafed68cc812f",
+   "languages": [
+    "en",
+    "uz-Latn",
+    "uz-Latin-Russian",
+    "uz-Cyrl"
+   ]
+  },
+  {
+   "file": "vi.tzf",
+   "size": 36794081,
+   "sha1": "eeb9ddeb0ea627bf6e808eb1381d3c5a2d6fd790",
+   "languages": [
+    "vi"
+   ]
+  },
+  {
+   "file": "yue.tzf",
+   "size": 39728127,
+   "sha1": "072482a3ba57013df0d1028769ff7af8dfa1e42d",
+   "languages": [
+    "yue"
+   ]
+  },
+  {
+   "file": "zh.tzf",
+   "size": 37248441,
+   "sha1": "ba43ae0609a817720c61a403bf7f7dd3039740b4",
+   "languages": [
+    "zh-Hans",
+    "zh-Hant"
+   ]
+  }
+ ]
+}

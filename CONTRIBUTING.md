@@ -21,19 +21,13 @@ yarn
 
 > Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development without manually migrating.
 
-For iOS development, run the following after cloning the project or changing native dependencies:
-
-```sh
-yarn example react-native spm
-```
-
 The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
 
 It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
 
-If you want to use Android Studio or Xcode to edit the native code, you can open the `example/android` or `example/ios` directories respectively in those editors. To edit the Objective-C or Swift files, open `example/ios/CallmemoAsrExample.xcodeproj` in Xcode and find the source files at `Package Dependencies > CallmemoAsr`.
+The library is Android-only for now (the engine is built for arm64-v8a).
 
-To edit the Java or Kotlin files, open `example/android` in Android studio and find the source files at `react-native-callmemo-asr` under `Android`.
+To edit the Java or Kotlin files, open `example/android` in Android studio and find the source files at `react-native-offline-speech-to-text` under `Android`.
 
 You can use various commands from the root directory to work with the project.
 
@@ -47,12 +41,6 @@ To run the example app on Android:
 
 ```sh
 yarn example android
-```
-
-To run the example app on iOS:
-
-```sh
-yarn example ios
 ```
 
 Make sure your code passes TypeScript:
@@ -78,7 +66,6 @@ The `package.json` file contains various scripts for common tasks:
 - `yarn test`: run unit tests with [Jest](https://jestjs.io/).
 - `yarn example start`: start the Metro server for the example app.
 - `yarn example android`: run the example app on Android.
-- `yarn example ios`: run the example app on iOS.
 
 ### Sending a pull request
 
@@ -91,3 +78,7 @@ When you're sending a pull request:
 - Review the documentation to make sure it looks good.
 - Follow the pull request template when opening a pull request.
 - For pull requests that change the API or implementation, discuss with maintainers first by opening an issue.
+
+### The speech engine
+
+`android/src/main/jniLibs/arm64-v8a/libcallmemo_asr.so` is a prebuilt Rust library (TinyASR with a small JNI layer). Its JNI entry points are bound to the internal class `com.callmemo.asr.NativeAsr`, so keep that class name and package as they are. The shared models (Silero VAD, tinypar, tinylid) are gzip files in `android/src/main/assets/offline-speech-to-text/`. Language packs aren't in the repository: `android/build.gradle` downloads the ones in `speechToTextLanguages` from the TinyASR commit pinned in `android/languages.json` and checks their git blob SHA-1. To move to a newer TinyASR, update that file (commit, sizes, SHA-1s, language codes), and rebuild the `.so` from the same commit, because the engine and the model format must match.

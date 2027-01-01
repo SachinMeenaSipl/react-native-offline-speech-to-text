@@ -79,3 +79,7 @@ android/generated
 
 # React Native Nitro Modules
 nitrogen/
+
+# Demo APKs go on GitHub Releases, not in git
+*.apk
+*.aab
