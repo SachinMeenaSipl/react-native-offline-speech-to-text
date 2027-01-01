@@ -1,6 +1,6 @@
 {
   "name": "react-native-offline-speech-to-text",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline speech-to-text for React Native on Android: 75 languages (English, Hindi, Tamil, Arabic, Chinese, Spanish and more), auto language detection, timestamps. Runs fully on the phone: no internet, no API key.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
